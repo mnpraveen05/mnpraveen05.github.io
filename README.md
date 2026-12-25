@@ -1,4 +1,4 @@
-# Praveen N — Java Backend Developer Portfolio
+# Praveen Nagarajan — Associate Software Engineer Portfolio
 
 A fast, zero-dependency **HTML + CSS + Vanilla JS** portfolio crafted with a **Dark Modern + Spring Boot (`200 OK`)** aesthetic and an interactive REST API Console.
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Praveen N — Java Backend Developer Portfolio Interactivity
+   Praveen Nagarajan — Associate Software Engineer Portfolio Interactivity
    ========================================================================== */
 
 (() => {
@@ -10,7 +10,7 @@
     profile: {
       name: 'Praveen Nagarajan',
       displayName: 'Praveen N',
-      role: 'Java Backend Developer',
+      role: 'Associate Software Engineer',
       experience: '2 Years (Incl. Internship)',
       location: 'Dubai, United Arab Emirates',
       availability: 'Immediate Joiner',
@@ -124,7 +124,7 @@
 
   const HERO_JSON_OBJ = {
     name: 'Praveen N',
-    role: 'Java Backend Developer',
+    role: 'Associate Software Engineer',
     experience: '2 years (incl. internship)',
     stack: ['Java 17/21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Docker'],
     security: ['Spring Security', 'JWT', 'RBAC'],
@@ -589,7 +589,7 @@ curl -s https://praveen.java/actuator/health
       return;
     }
 
-    const subject = encodeURIComponent(`Java Backend Opportunity — ${name}`);
+    const subject = encodeURIComponent(`Associate Software Engineer Opportunity — ${name}`);
     const body = encodeURIComponent(`Hi Praveen,\n\n${message}\n\nFrom: ${name} (${email})`);
     window.location.href = `mailto:m.n.praveen389@gmail.com?subject=${subject}&body=${body}`;
     showToast('Opening your email client...');
