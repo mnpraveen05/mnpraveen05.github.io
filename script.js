@@ -566,12 +566,12 @@ curl -s https://praveen.java/actuator/health
     window.PortfolioLogger?.info('c.p.logging.Slf4jDemo', 'Opened live SLF4J log drawer — interact with any Lab tab to watch MDC traceIds stream in!');
   });
 
-  // --- Resume Link Friendly Check ---
+  // --- Resume Download Feedback ---
   ['navResumeBtn', 'contactResumeBtn'].forEach((id) => {
     const el = document.getElementById(id);
     el?.addEventListener('click', () => {
-      showToast('Place redacted PDF at assets/Praveen_Resume.pdf to enable direct download');
-      window.PortfolioLogger?.info('c.p.api.ResumeController', 'Requested GET /assets/Praveen_Resume.pdf');
+      showToast('Downloading Praveen_Resume.pdf');
+      window.PortfolioLogger?.info('c.p.api.ResumeController', 'Served GET /assets/Praveen_Resume.pdf -> 200 OK');
     });
   });
 
