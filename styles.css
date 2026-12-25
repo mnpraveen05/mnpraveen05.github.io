@@ -356,9 +356,16 @@ pre {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.98rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand__text {
+  line-height: 1;
 }
 
 .brand__mark {
@@ -367,26 +374,29 @@ pre {
   justify-content: center;
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   border-radius: var(--radius-sm);
   background: linear-gradient(135deg, var(--emerald-soft), var(--amber-soft));
   border: 1px solid var(--emerald-border);
   color: var(--emerald);
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
 }
 
 .nav__link {
-  padding: 0.45rem 0.78rem;
+  padding: 0.42rem 0.66rem;
   border-radius: var(--radius-sm);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -403,7 +413,18 @@ pre {
 .navbar__actions {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.navbar__actions .icon-btn,
+.navbar__actions .btn--log-nav,
+.navbar__actions .nav-resume {
+  height: 36px;
+}
+
+.navbar__actions .icon-btn {
+  width: 36px;
 }
 
 .menu-toggle {
@@ -1705,7 +1726,7 @@ pre {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1120px) {
   .menu-toggle {
     display: inline-flex;
   }
@@ -1721,22 +1742,27 @@ pre {
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    padding: 0.85rem 1.25rem 1.2rem;
+    gap: 0.35rem;
+    padding: 0.9rem 1.25rem 1.25rem;
     background: var(--surface-solid);
     border-bottom: 1px solid var(--border-strong);
     box-shadow: var(--shadow-lg);
-    transform: translateY(-130%);
+    transform: translateY(-16px);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.22s ease;
+    transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
   }
 
   .nav.is-open {
     transform: translateY(0);
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
+}
 
+@media (max-width: 720px) {
   .skills-grid,
   .edu-grid,
   .projects-grid {
@@ -1761,7 +1787,26 @@ pre {
   }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 480px) {
+  .brand {
+    font-size: 0.82rem;
+    gap: 0.45rem;
+  }
+
+  .brand__mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.72rem;
+  }
+
+  .btn--log-nav .log-label {
+    display: none;
+  }
+
+  .btn--log-nav {
+    padding: 0.4rem 0.55rem;
+  }
+
   .bento-stats {
     grid-template-columns: 1fr;
   }
@@ -2690,4 +2735,24 @@ body {
     margin-left: 0;
     margin-top: 0.3rem;
   }
+}
+
+/* ==========================================================================
+   Senior Designer Audit Fixes: Contrast, Scroll & Alignment Polish
+   ========================================================================== */
+.lab-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.log-body {
+  overflow-x: auto;
+}
+
+[data-theme="light"] .http-badge--del,
+[data-theme="light"] .chip-btn--danger.is-active,
+[data-theme="light"] .chip-btn--danger:hover:not(:disabled),
+[data-theme="light"] .tx-step--err,
+[data-theme="light"] .pipe-step--fail .pipe-step__icon {
+  color: #dc2626;
 }

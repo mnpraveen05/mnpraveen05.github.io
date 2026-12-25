@@ -609,7 +609,7 @@ curl -s https://praveen.java/actuator/health
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
     revealItems.forEach((item) => revealObserver.observe(item));
 

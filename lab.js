@@ -489,6 +489,21 @@
     }
   }
 
+  function markRbacStale() {
+    if (rbacStatusBadge) {
+      rbacStatusBadge.textContent = 'TOKEN CHANGED';
+      rbacStatusBadge.className = 'lab-status lab-status--neutral';
+    }
+    renderFilterPipeline([
+      { name: 'JwtAuthFilter', detail: 'Token updated', status: 'skip' },
+      { name: 'RBAC @PreAuthorize', detail: 'Click endpoint', status: 'skip' },
+      { name: 'DMS Controller', detail: 'Awaiting call', status: 'skip' }
+    ]);
+    if (rbacResponseCode) {
+      rbacResponseCode.innerHTML = `<span class="syn-punc">// Token changed — click any DMS endpoint above to re-run SecurityFilterChain.</span>`;
+    }
+  }
+
   jwtRoleBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       jwtState.role = btn.dataset.jwtRole;
@@ -498,6 +513,7 @@
       jwtExpireBtn?.classList.remove('is-active');
       jwtRoleBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
       rebuildJwt();
+      markRbacStale();
       emitLog('INFO', 'c.p.auth.TokenService', jwtState.role === 'ANONYMOUS' ? 'Cleared session token (anonymous mode)' : `Issued signed HS256 JWT for ROLE_${jwtState.role}`);
     });
   });
@@ -506,6 +522,7 @@
     jwtState.tampered = !jwtState.tampered;
     jwtTamperBtn.classList.toggle('is-active', jwtState.tampered);
     rebuildJwt();
+    markRbacStale();
     emitLog(jwtState.tampered ? 'WARN' : 'INFO', 'c.p.s.JwtDemo', jwtState.tampered ? 'Simulated payload tamper: role changed to ROLE_ADMIN without re-signing' : 'Restored intact JWT payload');
   });
 
@@ -513,6 +530,7 @@
     jwtState.expired = !jwtState.expired;
     jwtExpireBtn.classList.toggle('is-active', jwtState.expired);
     rebuildJwt();
+    markRbacStale();
     emitLog(jwtState.expired ? 'WARN' : 'INFO', 'c.p.s.JwtDemo', jwtState.expired ? 'Set JWT exp claim to -1h (expired)' : 'Restored active JWT exp claim (+1h)');
   });
 
