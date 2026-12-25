@@ -633,6 +633,18 @@ curl -s https://praveen.java/actuator/health
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
+  // --- Minimal Scroll Progress Hairline ---
+  const scrollProgress = document.getElementById('scrollProgress');
+  if (scrollProgress) {
+    const updateScrollProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+      scrollProgress.style.width = `${pct.toFixed(2)}%`;
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
   // --- Footer Year ---
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
