@@ -645,6 +645,39 @@ curl -s https://praveen.java/actuator/health
     updateScrollProgress();
   }
 
+  // --- Clean URLs: Smooth scroll without appending #section to address bar ---
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || link.hasAttribute('data-goto-lab')) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+
+    const targetId = href.slice(1);
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    e.preventDefault();
+    if (targetId === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  });
+
+  if (window.location.hash) {
+    const initialTarget = document.getElementById(window.location.hash.slice(1));
+    if (initialTarget) {
+      setTimeout(() => {
+        initialTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
   // --- Footer Year ---
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
