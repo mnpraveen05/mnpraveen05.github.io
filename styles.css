@@ -2932,3 +2932,268 @@ body::before {
     min-height: auto;
   }
 }
+
+/* ==========================================================================
+   Editorial Color Grading Layer — Rich Midnight Slate + Emerald/Cyan Wash
+   Restrained, cinematic depth without excessive neon or clutter.
+   ========================================================================== */
+
+:root {
+  --bg: #080c14;
+  --bg-subtle: #0c121e;
+  --surface: #0f1624;
+  --surface-elevated: #141d2e;
+  --surface-hover: #192438;
+  --surface-code: #0a0f19;
+
+  --border: rgba(148, 163, 184, 0.14);
+  --border-subtle: rgba(148, 163, 184, 0.08);
+  --border-strong: rgba(148, 163, 184, 0.26);
+
+  --text: #f8fafc;
+  --text-secondary: #a8b4c7;
+  --text-muted: #6e7d94;
+
+  --accent: #10b981;
+  --accent-2: #38bdf8;
+  --accent-hover: #34d399;
+  --accent-ink: #041f16;
+  --accent-soft: rgba(16, 185, 129, 0.1);
+  --accent-border: rgba(16, 185, 129, 0.32);
+
+  --shadow-popover: 0 24px 54px -20px rgba(2, 6, 18, 0.8), 0 0 0 1px var(--border);
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-subtle: #f4f7fb;
+  --surface: #ffffff;
+  --surface-elevated: #eef3f8;
+  --surface-hover: #e5ecf4;
+  --surface-code: #f8fafc;
+
+  --border: #dfe6ef;
+  --border-subtle: #edf1f6;
+  --border-strong: #c8d3e1;
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #059669;
+  --accent-2: #0284c7;
+  --accent-hover: #047857;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(5, 150, 105, 0.08);
+  --accent-border: rgba(5, 150, 105, 0.3);
+}
+
+/* Atmospheric Dual-Tone Gradient Wash (subtle & wide, not neon blobs) */
+body::before {
+  width: 100vw;
+  height: 680px;
+  background:
+    radial-gradient(ellipse 55% 48% at 18% 0%, rgba(16, 185, 129, 0.11), transparent 68%),
+    radial-gradient(ellipse 50% 44% at 84% 4%, rgba(56, 189, 248, 0.09), transparent 68%),
+    radial-gradient(ellipse 45% 38% at 50% 100%, rgba(99, 102, 241, 0.045), transparent 72%);
+}
+
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 55% 48% at 18% 0%, rgba(5, 150, 105, 0.06), transparent 68%),
+    radial-gradient(ellipse 50% 44% at 84% 4%, rgba(2, 132, 199, 0.06), transparent 68%);
+}
+
+/* Tinted Glass Navbar */
+.navbar {
+  background: rgba(8, 12, 20, 0.78);
+}
+
+[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.scroll-progress {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  opacity: 0.9;
+}
+
+/* Refined Brand Monogram & Accent */
+.brand__mark {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.14));
+  border-color: rgba(56, 189, 248, 0.3);
+  color: var(--accent);
+}
+
+.brand__text .accent-emerald {
+  background: linear-gradient(90deg, #34d399, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+[data-theme="light"] .brand__text .accent-emerald {
+  background: linear-gradient(90deg, #059669, #0284c7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Crisp Emerald-to-Teal Primary CTA */
+.btn--primary {
+  background: linear-gradient(135deg, #10b981 0%, #0ea5a0 100%);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #031d14;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset, 0 10px 26px -12px rgba(16, 185, 129, 0.5);
+}
+
+.btn--primary:hover {
+  opacity: 1;
+  background: linear-gradient(135deg, #34d399 0%, #22d3ee 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 12px 28px -10px rgba(56, 189, 248, 0.45);
+}
+
+[data-theme="light"] .btn--primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 24px -12px rgba(5, 150, 105, 0.45);
+}
+
+[data-theme="light"] .btn--primary:hover {
+  background: linear-gradient(135deg, #047857 0%, #0369a1 100%);
+}
+
+/* Subtle Editorial Sheen on Hero Heading */
+.hero__title {
+  background: linear-gradient(180deg, #ffffff 35%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .hero__title {
+  background: linear-gradient(180deg, #0f172a 30%, #334155 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__subtitle-line {
+  background: none;
+  color: var(--text-secondary);
+  -webkit-text-fill-color: var(--text-secondary);
+}
+
+.hero__name-label {
+  color: var(--text);
+}
+
+/* Refined Tinted Portrait Halo */
+.hero__avatar {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.14),
+    0 16px 36px -18px rgba(16, 185, 129, 0.35),
+    0 12px 26px -16px rgba(0, 0, 0, 0.8);
+}
+
+.hero__avatar:hover {
+  border-color: rgba(52, 211, 153, 0.6);
+}
+
+/* Tinted Section Eyebrows & Active Indicators */
+.section-tag {
+  color: var(--accent);
+}
+
+.lab-tab.is-active::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.endpoint-item.is-active {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.04));
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.filter-tab.is-active::after,
+.console-tab.is-active::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* Subtle Hover Color Rim on Cards */
+.project-card {
+  background: linear-gradient(180deg, rgba(20, 29, 46, 0.72) 0%, rgba(12, 18, 30, 0.85) 100%);
+}
+
+[data-theme="light"] .project-card {
+  background: #ffffff;
+}
+
+.project-card:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 16px 40px -22px rgba(16, 185, 129, 0.25);
+}
+
+.edu-card:hover {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+/* Subtle Color Grading on Workbench & Console Windows */
+.console-window,
+.lab-shell,
+.playground {
+  background: linear-gradient(180deg, #0e1524 0%, #0a0f19 100%);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="light"] .console-window,
+[data-theme="light"] .lab-shell,
+[data-theme="light"] .playground {
+  background: #ffffff;
+  border-color: var(--border-strong);
+}
+
+.highlights {
+  background: linear-gradient(180deg, rgba(12, 18, 30, 0.75) 0%, rgba(8, 12, 20, 0.5) 100%);
+}
+
+[data-theme="light"] .highlights {
+  background: linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
+}
+
+.stat-card__value {
+  background: linear-gradient(180deg, #f8fafc 20%, #bae6fd 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .stat-card__value {
+  background: linear-gradient(180deg, #0f172a 20%, #0369a1 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.proof-pill {
+  color: var(--accent);
+  border-bottom-color: rgba(16, 185, 129, 0.45);
+}
+
+.proof-pill:hover {
+  color: var(--accent-2);
+  border-bottom-color: var(--accent-2);
+}
+
+/* Tinted Docked Log Drawer */
+.log-drawer {
+  background: rgba(10, 15, 25, 0.94);
+  border-top-color: rgba(56, 189, 248, 0.28);
+}
+
+[data-theme="light"] .log-drawer {
+  background: rgba(248, 250, 252, 0.96);
+}
