@@ -2787,3 +2787,68 @@ body::before {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Hero Portrait — Modern Minimal Tech Identity Frame
+   ========================================================================== */
+.hero__identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero__avatar {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--border-strong);
+  background: #f4f4f5;
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.75);
+  filter: brightness(0.94) contrast(1.03);
+  transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.hero__avatar:hover {
+  border-color: var(--text-muted);
+  filter: brightness(0.99) contrast(1.03);
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .hero__avatar {
+  filter: none;
+  box-shadow: 0 8px 22px -14px rgba(9, 9, 11, 0.22);
+}
+
+.hero__identity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.hero__identity .status-pill {
+  margin-bottom: 0;
+}
+
+.hero__name-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .hero__avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+  }
+
+  .hero__name-label {
+    font-size: 0.82rem;
+  }
+}
