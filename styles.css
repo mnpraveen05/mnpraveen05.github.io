@@ -3197,3 +3197,218 @@ body::before {
 [data-theme="light"] .log-drawer {
   background: rgba(248, 250, 252, 0.96);
 }
+
+/* ==========================================================================
+   Day Mode Polish Layer — Stripe / Linear / Vercel Light Precision
+   Soft slate canvas + crisp white elevated cards + vivid readable contrast.
+   ========================================================================== */
+
+[data-theme="light"] {
+  --bg: #f6f8fb;
+  --bg-subtle: #edf2f7;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --surface-hover: #e8eef5;
+  --surface-code: #f8fafc;
+
+  --border: rgba(15, 23, 42, 0.09);
+  --border-subtle: rgba(15, 23, 42, 0.06);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  --text: #0b1220;
+  --text-secondary: #334155;
+  --text-muted: #5b6b82;
+
+  --accent: #059669;
+  --accent-2: #0284c7;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.09);
+  --accent-border: rgba(5, 150, 105, 0.32);
+
+  --shadow-popover: 0 22px 48px -20px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+/* Richer, airy dual-tone Day Mode top wash */
+[data-theme="light"] body::before {
+  height: 700px;
+  background:
+    radial-gradient(ellipse 58% 48% at 15% 0%, rgba(16, 185, 129, 0.1), transparent 68%),
+    radial-gradient(ellipse 52% 46% at 86% 2%, rgba(14, 165, 233, 0.11), transparent 68%),
+    radial-gradient(ellipse 46% 36% at 50% 100%, rgba(99, 102, 241, 0.045), transparent 72%);
+}
+
+/* Crisp frosted pearl navbar */
+[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+[data-theme="light"] .nav__link {
+  color: #475569;
+}
+
+[data-theme="light"] .nav__link:hover,
+[data-theme="light"] .nav__link.is-active {
+  color: #0b1220;
+  background: rgba(15, 23, 42, 0.045);
+}
+
+[data-theme="light"] .btn--secondary,
+[data-theme="light"] .btn--outline,
+[data-theme="light"] .icon-btn,
+[data-theme="light"] .btn--log-nav {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .btn--secondary:hover,
+[data-theme="light"] .btn--outline:hover,
+[data-theme="light"] .icon-btn:hover,
+[data-theme="light"] .btn--log-nav:hover {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.24);
+}
+
+/* Crisp white elevated cards floating on soft slate canvas */
+[data-theme="light"] .console-window,
+[data-theme="light"] .lab-shell,
+[data-theme="light"] .playground,
+[data-theme="light"] .project-card,
+[data-theme="light"] .edu-card,
+[data-theme="light"] .contact-form {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    0 16px 36px -22px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .project-card:hover {
+  border-color: rgba(2, 132, 199, 0.36);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 20px 40px -22px rgba(5, 150, 105, 0.18);
+}
+
+[data-theme="light"] .lab-box {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .highlights {
+  background: #ffffff;
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .skills-grid {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.09);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -24px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .skill-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Distinct readable tags, nodes & form fields */
+[data-theme="light"] .mini-tag,
+[data-theme="light"] .tech-chip {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+[data-theme="light"] .tech-chip--highlight {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.25);
+  color: #065f46;
+}
+
+[data-theme="light"] .arch-flow {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+[data-theme="light"] .arch-node {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .arch-node--accent {
+  border-color: rgba(5, 150, 105, 0.35);
+  color: #047857;
+}
+
+[data-theme="light"] .arch-node--amber {
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0369a1;
+}
+
+[data-theme="light"] .mini-code,
+[data-theme="light"] .jwt-token-box,
+[data-theme="light"] .ttl-box,
+[data-theme="light"] .mq-stream,
+[data-theme="light"] .race-lane,
+[data-theme="light"] .console-code,
+[data-theme="light"] .playground__code {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+[data-theme="light"] .console-window__bar,
+[data-theme="light"] .console-window__footer,
+[data-theme="light"] .lab-tabs,
+[data-theme="light"] .playground__sidebar,
+[data-theme="light"] .request-bar,
+[data-theme="light"] .playground__curl {
+  background: #f1f5f9;
+}
+
+[data-theme="light"] .endpoint-trigger,
+[data-theme="light"] .role-btn.is-active,
+[data-theme="light"] .seg-btn.is-active,
+[data-theme="light"] .field input,
+[data-theme="light"] .field textarea,
+[data-theme="light"] .lab-textarea {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.13);
+}
+
+[data-theme="light"] .role-switch,
+[data-theme="light"] .segmented-switch {
+  background: #e9eff6;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .hero__avatar {
+  border-color: rgba(2, 132, 199, 0.32);
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 14px 30px -14px rgba(15, 23, 42, 0.24);
+}
+
+[data-theme="light"] .endpoint-item.is-active {
+  background: linear-gradient(90deg, rgba(5, 150, 105, 0.11), rgba(2, 132, 199, 0.05));
+  color: #0b1220;
+}
+
+[data-theme="light"] .log-drawer {
+  background: rgba(255, 255, 255, 0.96);
+  border-top-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 -8px 28px -18px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="light"] .log-toolbar {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .footer {
+  background: #ffffff;
+}
