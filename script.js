@@ -295,6 +295,7 @@ curl -s https://praveen.java/actuator/health
     root.setAttribute('data-theme', next);
     localStorage.setItem('pn-theme', next);
     showToast(`Theme switched to ${next} mode`);
+    window.PortfolioLogger?.info('c.p.ui.ThemeManager', `Color theme changed -> ${next}`);
   });
 
   // --- Mobile Navigation ---
@@ -464,6 +465,7 @@ curl -s https://praveen.java/actuator/health
     modalBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
     modalCloseBtn?.focus();
+    window.PortfolioLogger?.info('c.p.ui.ArchitectureModal', `Opened blueprint view -> [${data.title}]`);
   }
 
   function closeModal() {
@@ -536,12 +538,16 @@ curl -s https://praveen.java/actuator/health
   }
 
   endpointButtons.forEach((btn) => {
-    btn.addEventListener('click', () => renderEndpointResponse(btn.dataset.endpoint, true));
+    btn.addEventListener('click', () => {
+      renderEndpointResponse(btn.dataset.endpoint, true);
+      window.PortfolioLogger?.info('c.p.api.PortfolioController', `GET ${ENDPOINT_URLS[btn.dataset.endpoint].replace('https://praveen.java', '')} -> 200 OK`);
+    });
   });
 
   executeBtn?.addEventListener('click', () => {
     renderEndpointResponse(currentEndpoint, true);
     showToast(`GET ${ENDPOINT_URLS[currentEndpoint].replace('https://praveen.java', '')} -> 200 OK`);
+    window.PortfolioLogger?.info('c.p.api.PortfolioController', `Manual execute GET ${ENDPOINT_URLS[currentEndpoint].replace('https://praveen.java', '')} -> 200 OK`);
   });
 
   responseCopyBtn?.addEventListener('click', () => {
@@ -554,11 +560,18 @@ curl -s https://praveen.java/actuator/health
 
   renderEndpointResponse('profile', false);
 
+  // --- Experience Proof Pill: Open Live SLF4J Logs ---
+  document.getElementById('expOpenLogsBtn')?.addEventListener('click', () => {
+    window.PortfolioLogger?.open();
+    window.PortfolioLogger?.info('c.p.logging.Slf4jDemo', 'Opened live SLF4J log drawer — interact with any Lab tab to watch MDC traceIds stream in!');
+  });
+
   // --- Resume Link Friendly Check ---
   ['navResumeBtn', 'contactResumeBtn'].forEach((id) => {
     const el = document.getElementById(id);
     el?.addEventListener('click', () => {
       showToast('Place redacted PDF at assets/Praveen_Resume.pdf to enable direct download');
+      window.PortfolioLogger?.info('c.p.api.ResumeController', 'Requested GET /assets/Praveen_Resume.pdf');
     });
   });
 
@@ -572,6 +585,7 @@ curl -s https://praveen.java/actuator/health
 
     if (!name || !email || !message) {
       showToast('Please fill in your name, email, and message');
+      window.PortfolioLogger?.warn('c.p.contact.ContactValidator', 'Contact submission rejected — missing required fields');
       return;
     }
 
@@ -579,6 +593,7 @@ curl -s https://praveen.java/actuator/health
     const body = encodeURIComponent(`Hi Praveen,\n\n${message}\n\nFrom: ${name} (${email})`);
     window.location.href = `mailto:m.n.praveen389@gmail.com?subject=${subject}&body=${body}`;
     showToast('Opening your email client...');
+    window.PortfolioLogger?.info('c.p.contact.MailDispatcher', `Prepared mailto draft from <${email}>`);
     contactForm.reset();
   });
 

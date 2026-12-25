@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Praveen N — Java Backend Developer | Spring Boot &amp; Microservices</title>
-  <meta name="description" content="Praveen Nagarajan — Java Backend Developer with 2 years experience (incl. internship) building scalable Spring Boot REST APIs, microservices, PostgreSQL schemas, and JWT-secured systems. Based in Dubai, UAE." />
+  <title>Praveen N — Interactive Java Backend Engineering Portfolio</title>
+  <meta name="description" content="Praveen Nagarajan — Java Backend Developer with 2 years experience (incl. internship). Don't just read my resume — test live JWT/RBAC security, JPA DTO projections, Redis caching, RabbitMQ queues, Virtual Threads, and @Transactional rollbacks directly in the browser." />
   <meta name="theme-color" content="#080c14" />
-  <meta property="og:title" content="Praveen N — Java Backend Developer" />
-  <meta property="og:description" content="Java (8–21) · Spring Boot · Microservices · PostgreSQL · Redis · RabbitMQ · Docker. Based in Dubai, Immediate Joiner." />
+  <meta property="og:title" content="Praveen N — Interactive Java Backend Portfolio" />
+  <meta property="og:description" content="Experience Spring Boot, JWT/RBAC, JPA Query Optimization, Redis, RabbitMQ, Virtual Threads &amp; SLF4J logging live in the browser." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,15 +33,28 @@
       </a>
 
       <nav class="nav" id="navMenu" aria-label="Primary">
-        <a href="#about" class="nav__link">About</a>
-        <a href="#skills" class="nav__link">Stack</a>
-        <a href="#experience" class="nav__link">Experience</a>
+        <a href="#lab" class="nav__link nav__link--highlight">Live Lab</a>
         <a href="#projects" class="nav__link">Projects</a>
+        <a href="#experience" class="nav__link">Experience</a>
+        <a href="#skills" class="nav__link">Stack</a>
         <a href="#playground" class="nav__link">API Console</a>
         <a href="#contact" class="nav__link">Contact</a>
       </nav>
 
       <div class="navbar__actions">
+        <button
+          class="btn btn--sm btn--log-nav"
+          id="navLogBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="logDrawer"
+          title="Toggle live SLF4J runtime logs"
+        >
+          <span class="tiny-dot" aria-hidden="true"></span>
+          <span>Logs</span>
+          <span class="log-count-pill" id="navLogCount">0</span>
+        </button>
+
         <button
           class="icon-btn"
           id="themeToggle"
@@ -96,33 +109,31 @@
           </div>
 
           <h1 class="hero__title">
-            Hi, I&rsquo;m <span class="text-gradient">Praveen N</span><br />
-            <span class="hero__subtitle-line">Java Backend Developer</span>
+            Don&rsquo;t just read my resume &mdash; <span class="text-gradient">run it.</span><br />
+            <span class="hero__subtitle-line">Praveen N &middot; Java Backend Developer</span>
           </h1>
 
           <p class="hero__description">
-            Backend engineer with <strong>2 years experience</strong> (incl. internship) crafting
-            scalable <strong>Spring Boot</strong> REST APIs &amp; microservices, tuning
-            <strong>PostgreSQL &amp; JPA</strong> performance, and securing production services
-            with <strong>Spring Security &amp; JWT</strong>.
+            Backend engineer with <strong>2 years experience</strong> (incl. internship).
+            Instead of listing bullet points alone, this portfolio lets recruiters &amp;
+            technical managers <strong>hands-on test</strong> the exact patterns I built in
+            production: <strong>JWT/RBAC</strong>, <strong>JPA DTO optimization</strong>,
+            <strong>Redis &amp; RabbitMQ</strong>, <strong>Virtual Threads</strong>,
+            <strong>@Transactional rollbacks</strong>, and live <strong>SLF4J logs</strong>.
           </p>
 
           <div class="hero__ctas">
-            <a href="#projects" class="btn btn--primary">
-              <span>View Projects</span>
+            <a href="#lab" class="btn btn--primary">
+              <span>Launch Live Engineering Lab</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="#playground" class="btn btn--secondary">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="4 17 10 11 4 5"></polyline>
-                <line x1="12" y1="19" x2="20" y2="19"></line>
-              </svg>
-              <span>Try API Console</span>
+            <a href="#experience" class="btn btn--secondary">
+              <span>Experience Timeline</span>
             </a>
-            <a href="#contact" class="btn btn--ghost">Contact Me</a>
+            <a href="#contact" class="btn btn--ghost">Hire / Contact</a>
           </div>
 
           <div class="hero__socials">
@@ -173,15 +184,15 @@
             <pre class="console-code" id="heroCodeBlock" tabindex="0"><code></code></pre>
 
             <div class="console-window__footer">
-              <span><span class="tiny-dot" aria-hidden="true"></span> Spring Boot 3.x &middot; Java 17/21</span>
-              <span class="mono-muted">latency: 12ms &middot; application/json</span>
+              <span><span class="tiny-dot" aria-hidden="true"></span> Interactive Runtime &middot; Java 17/21</span>
+              <span class="mono-muted">logs active below &darr;</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Metrics / Highlights Strip -->
+    <!-- Quick Metrics Strip -->
     <section class="highlights" id="about" aria-label="Profile Highlights">
       <div class="container">
         <div class="bento-stats reveal">
@@ -191,9 +202,9 @@
             <span class="stat-card__sub">Incl. internship across Agile teams</span>
           </article>
           <article class="stat-card">
-            <span class="stat-card__value accent-amber">Java 8&ndash;21</span>
-            <span class="stat-card__label">Core Ecosystem</span>
-            <span class="stat-card__sub">Streams, Multithreading, Virtual Threads</span>
+            <span class="stat-card__value accent-amber">5 Live Labs</span>
+            <span class="stat-card__label">Hands-On Proof</span>
+            <span class="stat-card__sub">Try JWT, JPA, Redis, MQ &amp; Threads</span>
           </article>
           <article class="stat-card">
             <span class="stat-card__value">Spring Boot</span>
@@ -206,26 +217,561 @@
             <span class="stat-card__sub">Available on UAE Visit Visa</span>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="about-card reveal">
-          <div class="about-card__left">
-            <span class="section-tag">// about_me</span>
-            <h2 class="section-title">Engineering clean, secure &amp; performant Java backends.</h2>
-          </div>
-          <div class="about-card__right">
-            <p>
-              I specialize in designing RESTful APIs and microservices using <strong>Spring Boot</strong>,
-              <strong>Hibernate/JPA</strong>, and <strong>PostgreSQL</strong>. My day-to-day focus
-              includes eliminating latency bottlenecks through SQL optimization and DTO projections,
-              implementing stateless <strong>JWT &amp; RBAC</strong> authentication, centralized
-              <code>@ControllerAdvice</code> validation, structured <strong>SLF4J</strong> logging, and
-              reliable unit tests with <strong>JUnit 5 &amp; Mockito</strong>.
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE SPRING BOOT ENGINEERING LAB (The Recruiter Centerpiece) -->
+    <!-- =================================================================== -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-header section-header--row reveal">
+          <div>
+            <span class="section-tag">// live_engineering_lab</span>
+            <h2 class="section-title">Experience My Backend Skills Hands-On</h2>
+            <p class="section-desc">
+              Every module below mirrors real patterns from my work experience &amp; projects.
+              Every action emits live <strong>SLF4J logs with traceId</strong> to the console drawer below.
             </p>
-            <div class="about-meta">
-              <span class="meta-chip">B.E. CSE &mdash; Anna University (2021)</span>
-              <span class="meta-chip">Languages: English, Tamil</span>
-              <span class="meta-chip">Agile / Scrum Teams</span>
+          </div>
+          <span class="sim-badge" title="Runs directly in browser with zero backend required">
+            <span class="tiny-dot" aria-hidden="true"></span>
+            Client-side Simulation &middot; Zero Setup
+          </span>
+        </div>
+
+        <div class="lab-shell reveal">
+          <!-- Lab Module Tabs -->
+          <div class="lab-tabs" role="tablist" aria-label="Backend Engineering Labs">
+            <button class="lab-tab is-active" type="button" role="tab" aria-selected="true" data-lab-tab="security">
+              <span class="lab-tab__num">01</span>
+              <span>JWT &amp; RBAC Security</span>
+            </button>
+            <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="jpa">
+              <span class="lab-tab__num">02</span>
+              <span>JPA &amp; DTO Optimizer</span>
+            </button>
+            <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="cache">
+              <span class="lab-tab__num">03</span>
+              <span>Redis &amp; RabbitMQ</span>
+            </button>
+            <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="mailsense">
+              <span class="lab-tab__num">04</span>
+              <span>MailSenseAI &amp; Threads</span>
+            </button>
+            <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="tx">
+              <span class="lab-tab__num">05</span>
+              <span>@Transactional &amp; Errors</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: JWT & RBAC -->
+          <div class="lab-panel is-active" role="tabpanel" data-lab-panel="security">
+            <div class="lab-panel__intro">
+              <div>
+                <h3>Spring Security FilterChain &middot; JWT + RBAC (DMS Demo)</h3>
+                <p>Built during my <strong>Bautomate</strong> &amp; <strong>Zunoulabs</strong> roles. Issue a token, try tampering or expiring it, and call role-protected endpoints.</p>
+              </div>
+              <span class="lab-status lab-status--ok" id="jwtStateBadge">VALID &middot; ROLE_USER</span>
             </div>
+
+            <div class="lab-grid-2">
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">1. Issue Token / Pick Role</span>
+                  <div class="inline-actions">
+                    <button class="chip-btn chip-btn--danger" type="button" id="jwtTamperBtn" title="Modify payload to ADMIN without re-signing">Tamper Payload</button>
+                    <button class="chip-btn chip-btn--warn" type="button" id="jwtExpireBtn" title="Set exp claim in the past">Expire Token</button>
+                  </div>
+                </div>
+
+                <div class="role-switch" role="group" aria-label="Select simulated user role">
+                  <button class="role-btn" type="button" data-jwt-role="ANONYMOUS">ANON</button>
+                  <button class="role-btn is-active" type="button" data-jwt-role="USER">USER</button>
+                  <button class="role-btn" type="button" data-jwt-role="MANAGER">MANAGER</button>
+                  <button class="role-btn" type="button" data-jwt-role="ADMIN">ADMIN</button>
+                </div>
+
+                <div class="jwt-token-box">
+                  <span class="mono-muted">Authorization: Bearer &lt;token&gt;</span>
+                  <div class="jwt-token-text" id="jwtTokenDisplay"></div>
+                </div>
+
+                <div>
+                  <span class="mono-muted">Decoded JWT Claims (Header.Payload)</span>
+                  <pre class="mini-code"><code id="jwtPayloadPreview"></code></pre>
+                </div>
+              </div>
+
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">2. Call Protected DMS Endpoints</span>
+                  <span class="lab-status lab-status--neutral" id="rbacStatusBadge">WAITING</span>
+                </div>
+
+                <div class="rbac-btns">
+                  <button class="endpoint-trigger" type="button" data-rbac-endpoint="listDocs">
+                    <span class="http-badge http-badge--get">GET</span>
+                    <code>/api/v1/documents</code>
+                    <span class="role-req">USER+</span>
+                  </button>
+                  <button class="endpoint-trigger" type="button" data-rbac-endpoint="uploadDoc">
+                    <span class="http-badge http-badge--post">POST</span>
+                    <code>/api/v1/documents</code>
+                    <span class="role-req">MANAGER+</span>
+                  </button>
+                  <button class="endpoint-trigger" type="button" data-rbac-endpoint="deleteDoc">
+                    <span class="http-badge http-badge--del">DELETE</span>
+                    <code>/api/v1/documents/DOC-1042</code>
+                    <span class="role-req">ADMIN</span>
+                  </button>
+                </div>
+
+                <div class="filter-pipeline" id="rbacPipeline" aria-label="Spring Security Filter Chain execution"></div>
+
+                <pre class="mini-code mini-code--tall"><code id="rbacResponseCode"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: JPA & DTO OPTIMIZER -->
+          <div class="lab-panel" role="tabpanel" data-lab-panel="jpa" hidden>
+            <div class="lab-panel__intro">
+              <div>
+                <h3>SQL &amp; JPA Query Optimization &middot; N+1 vs DTO Projection</h3>
+                <p>Demonstrating my <strong>Zunoulabs</strong> work: replacing lazy N+1 entity fetches with targeted SQL joins and lean DTO projections to cut latency &amp; payload size.</p>
+              </div>
+              <div class="segmented-switch" role="group" aria-label="Select JPA query strategy">
+                <button class="seg-btn is-active" type="button" data-jpa-mode="nplus1">Before: N+1 Entity</button>
+                <button class="seg-btn" type="button" data-jpa-mode="dto">After: DTO Projection</button>
+              </div>
+            </div>
+
+            <div class="jpa-metrics">
+              <div class="metric-tile">
+                <span class="mono-muted">SQL Queries Fired</span>
+                <strong id="jpaQueryCount">6 queries (1 + 5 N+1)</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="mono-muted">Simulated Latency</span>
+                <strong id="jpaLatencyVal">~186 ms (illustrative)</strong>
+                <div class="meter-track"><div class="meter-fill meter-fill--err" id="jpaLatencyBar" style="width:92%"></div></div>
+              </div>
+              <div class="metric-tile">
+                <span class="mono-muted">Response Payload</span>
+                <strong id="jpaPayloadVal">4.2 KB (full entities)</strong>
+                <div class="meter-track"><div class="meter-fill meter-fill--warn" id="jpaPayloadBar" style="width:88%"></div></div>
+              </div>
+            </div>
+
+            <div class="lab-grid-2">
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">Hibernate SQL Log Output</span>
+                  <span class="mini-tag">PostgreSQL</span>
+                </div>
+                <pre class="mini-code mini-code--tall sql-text" id="jpaSqlView"></pre>
+              </div>
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">Serialized JSON Response</span>
+                  <span class="mini-tag">DTO vs Entity</span>
+                </div>
+                <pre class="mini-code mini-code--tall"><code id="jpaJsonView"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: REDIS & RABBITMQ -->
+          <div class="lab-panel" role="tabpanel" data-lab-panel="cache" hidden>
+            <div class="lab-panel__intro">
+              <div>
+                <h3>Redis Cache-Aside &amp; RabbitMQ Async Messaging</h3>
+                <p>Experience how caching protects PostgreSQL from repeated reads and how message queues keep order APIs fast (<code>202 Accepted</code>).</p>
+              </div>
+            </div>
+
+            <div class="lab-grid-2">
+              <!-- Redis Box -->
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">Redis Cache-Aside (product::42)</span>
+                  <span class="lab-status lab-status--neutral" id="redisStatusChip">KEY EVICTED / COLD</span>
+                </div>
+                <p class="lab-hint">Hit <strong>GET</strong> once to see a DB miss populate Redis (15s TTL). Hit again before expiry for an instant <strong>CACHE HIT</strong>.</p>
+                <div class="inline-actions">
+                  <button class="btn btn--sm btn--primary" type="button" id="redisGetBtn">GET /api/v1/products/42</button>
+                  <button class="btn btn--sm btn--secondary" type="button" id="redisEvictBtn">@CacheEvict (Invalidate)</button>
+                </div>
+
+                <div class="ttl-box">
+                  <div class="ttl-box__head">
+                    <span class="mono-muted" id="redisTtlText">TTL: Empty / Expired</span>
+                    <span class="mono-muted" id="redisMetrics">Hits: 0 &middot; Misses: 0</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill meter-fill--ok" id="redisTtlBar" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RabbitMQ Box -->
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">RabbitMQ &middot; order.exchange &rarr; queue</span>
+                  <div class="inline-actions">
+                    <span class="mini-tag" id="mqQueueBadge">Queue Depth: 0</span>
+                    <span class="mini-tag" id="mqAckCount">ACKed: 0</span>
+                  </div>
+                </div>
+                <p class="lab-hint">Trigger an async order event. API responds <code>202 Accepted</code> immediately while Inventory &amp; Notification workers consume and <code>ACK</code>.</p>
+                <div class="inline-actions">
+                  <button class="btn btn--sm btn--primary" type="button" id="mqPublishBtn">POST /api/v1/orders (Async)</button>
+                </div>
+
+                <div class="mq-stream" id="mqEventLog" aria-live="polite">
+                  <div class="mq-item">Queue idle — click POST to publish an order event.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: MAILSENSEAI & VIRTUAL THREADS -->
+          <div class="lab-panel" role="tabpanel" data-lab-panel="mailsense" hidden>
+            <div class="lab-panel__intro">
+              <div>
+                <h3>MailSenseAI Classifier &amp; Virtual Threads Concurrency Race</h3>
+                <p>Interactive demo of my key project: classifying emails into <strong>Support, Billing, Sales, or Spam</strong> and comparing Platform Pool vs Java Virtual Threads on I/O-bound calls.</p>
+              </div>
+            </div>
+
+            <div class="lab-grid-2">
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">1. Live Email Classifier (Keyword Heuristic Demo)</span>
+                </div>
+                <div class="preset-row">
+                  <button class="chip-btn" type="button" data-mail-preset="support">Support</button>
+                  <button class="chip-btn" type="button" data-mail-preset="billing">Billing</button>
+                  <button class="chip-btn" type="button" data-mail-preset="sales">Sales</button>
+                  <button class="chip-btn" type="button" data-mail-preset="spam">Spam</button>
+                </div>
+                <textarea id="mailInput" class="lab-textarea" rows="3" placeholder="Type any customer email message to classify..."></textarea>
+                <button class="btn btn--sm btn--primary" type="button" id="classifyBtn">Classify Email</button>
+                <div class="mail-result" id="mailResultBox"></div>
+              </div>
+
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">2. 20 Concurrent LLM API Calls (Visual Race)</span>
+                  <button class="btn btn--sm btn--secondary" type="button" id="raceBtn">Run Race</button>
+                </div>
+                <p class="lab-hint">Virtual Threads park cheaply during blocking HTTP I/O, avoiding platform thread pool queuing (visual simulation).</p>
+
+                <div class="race-lane">
+                  <div class="race-lane__head">
+                    <strong class="accent-emerald">Java Virtual Threads</strong>
+                    <span class="mono-muted" id="vtStats">Ready (20 tasks)</span>
+                  </div>
+                  <div class="meter-track meter-track--lg"><div class="meter-fill meter-fill--ok" id="vtBar" style="width:0%"></div></div>
+                </div>
+
+                <div class="race-lane">
+                  <div class="race-lane__head">
+                    <strong class="accent-amber">Platform Thread Pool (size: 4)</strong>
+                    <span class="mono-muted" id="ptStats">Ready (20 tasks)</span>
+                  </div>
+                  <div class="meter-track meter-track--lg"><div class="meter-fill meter-fill--warn" id="ptBar" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 5: @TRANSACTIONAL & @CONTROLLERADVICE -->
+          <div class="lab-panel" role="tabpanel" data-lab-panel="tx" hidden>
+            <div class="lab-panel__intro">
+              <div>
+                <h3>@Transactional Atomicity &amp; @ControllerAdvice Error Handling</h3>
+                <p>Experience ACID rollback safety from my <strong>E-Commerce Backend</strong> and standardized validation/error responses from <strong>Zunoulabs</strong>.</p>
+              </div>
+            </div>
+
+            <div class="lab-grid-2">
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">1. Order Checkout @Transactional</span>
+                  <span class="lab-status lab-status--neutral" id="txStatusBadge">READY</span>
+                </div>
+                <div class="tx-controls">
+                  <div class="stock-pill">Inventory Stock: <strong id="txStockVal">10</strong></div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="txFailToggle" />
+                    <span>Simulate Payment Failure</span>
+                  </label>
+                </div>
+                <button class="btn btn--sm btn--primary" type="button" id="txRunBtn">Place Order (@Transactional)</button>
+                <div class="tx-steps" id="txSteps"></div>
+              </div>
+
+              <div class="lab-box">
+                <div class="lab-box__head">
+                  <span class="mono-muted">2. @ControllerAdvice Global Handler</span>
+                  <span class="lab-status lab-status--neutral" id="adviceBadge">WAITING</span>
+                </div>
+                <p class="lab-hint">Trigger validation &amp; domain exceptions to inspect structured RFC 7807 / Spring <code>ProblemDetail</code> JSON responses.</p>
+                <div class="inline-actions">
+                  <button class="chip-btn chip-btn--ok" type="button" data-advice-case="valid">Valid Request (201)</button>
+                  <button class="chip-btn chip-btn--warn" type="button" data-advice-case="validation">Invalid @Valid (400)</button>
+                  <button class="chip-btn chip-btn--danger" type="button" data-advice-case="notfound">Missing ID (404)</button>
+                </div>
+                <pre class="mini-code mini-code--tall"><code id="adviceOutput"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Architecture Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header section-header--row reveal">
+          <div>
+            <span class="section-tag">// projects_&_architecture</span>
+            <h2 class="section-title">Featured Backend Systems</h2>
+            <p class="section-desc">Jump straight into each project&rsquo;s live browser simulator or inspect its architecture blueprint.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ai">AI &amp; Concurrency</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="commerce">Transactions &amp; JPA</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="enterprise">Work Highlight</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: MailSenseAI -->
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-card__top">
+              <span class="project-type">Key Project &middot; AI + Concurrency</span>
+              <span class="http-badge http-badge--post">POST</span>
+            </div>
+
+            <h3 class="project-card__title">MailSenseAI &mdash; Email Classifier</h3>
+            <p class="project-card__desc">
+              Auto-categorizes incoming emails into <strong>Support, Billing, Sales, and Spam</strong>
+              via LLM APIs &amp; lightweight Java Virtual Threads for concurrent I/O execution.
+            </p>
+
+            <div class="arch-flow" aria-label="MailSenseAI Architecture Flow">
+              <div class="arch-node"><span class="arch-node__label">Email API</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node arch-node--accent"><span class="arch-node__label">Virtual Threads</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node arch-node--amber"><span class="arch-node__label">LLM API</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node"><span class="arch-node__label">Category</span></div>
+            </div>
+
+            <div class="chip-list chip-list--compact">
+              <span class="mini-tag">Spring Boot</span>
+              <span class="mini-tag">Java 17</span>
+              <span class="mini-tag">Virtual Threads</span>
+              <span class="mini-tag">LLM APIs</span>
+            </div>
+
+            <div class="project-card__footer">
+              <button class="btn btn--sm btn--primary" type="button" data-goto-lab="mailsense">Try Live Demo</button>
+              <button class="btn btn--sm btn--ghost" type="button" data-open-modal="mailsense">Architecture</button>
+            </div>
+          </article>
+
+          <!-- Project 2: E-Commerce Backend System -->
+          <article class="project-card reveal" data-category="commerce">
+            <div class="project-card__top">
+              <span class="project-type">Key Project &middot; Core Backend</span>
+              <span class="http-badge http-badge--get">REST</span>
+            </div>
+
+            <h3 class="project-card__title">E-Commerce Backend System</h3>
+            <p class="project-card__desc">
+              Auth, product catalog, shopping cart, and order APIs built with stateless
+              <strong>JWT security</strong> and <strong>transactional JPA/Hibernate</strong> on PostgreSQL.
+            </p>
+
+            <div class="arch-flow" aria-label="E-Commerce Architecture Flow">
+              <div class="arch-node"><span class="arch-node__label">Client</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node arch-node--accent"><span class="arch-node__label">JWT Filter</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node arch-node--amber"><span class="arch-node__label">@Transactional</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node"><span class="arch-node__label">PostgreSQL</span></div>
+            </div>
+
+            <div class="chip-list chip-list--compact">
+              <span class="mini-tag">Spring Boot</span>
+              <span class="mini-tag">Hibernate</span>
+              <span class="mini-tag">JWT</span>
+              <span class="mini-tag">PostgreSQL</span>
+            </div>
+
+            <div class="project-card__footer">
+              <button class="btn btn--sm btn--primary" type="button" data-goto-lab="tx">Try @Tx Demo</button>
+              <button class="btn btn--sm btn--ghost" type="button" data-open-modal="ecommerce">Architecture</button>
+            </div>
+          </article>
+
+          <!-- Project 3: Work Highlight — Document Management System -->
+          <article class="project-card reveal" data-category="enterprise">
+            <div class="project-card__top">
+              <span class="project-type project-type--amber">Work Highlight &middot; Bautomate</span>
+              <span class="http-badge http-badge--sec">RBAC</span>
+            </div>
+
+            <h3 class="project-card__title">Document Management System API</h3>
+            <p class="project-card__desc">
+              Enterprise backend APIs contributed at <strong>Bautomate</strong> secured via
+              <strong>JWT &amp; RBAC</strong>, backed by PostgreSQL schemas and JUnit/Mockito unit tests.
+            </p>
+
+            <div class="arch-flow" aria-label="DMS Architecture Flow">
+              <div class="arch-node"><span class="arch-node__label">Web Client</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node arch-node--accent"><span class="arch-node__label">JWT + RBAC</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node arch-node--amber"><span class="arch-node__label">DMS APIs</span></div>
+              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
+              <div class="arch-node"><span class="arch-node__label">PostgreSQL</span></div>
+            </div>
+
+            <div class="chip-list chip-list--compact">
+              <span class="mini-tag">Spring Boot</span>
+              <span class="mini-tag">JWT &amp; RBAC</span>
+              <span class="mini-tag">PostgreSQL</span>
+              <span class="mini-tag">JUnit/Mockito</span>
+            </div>
+
+            <div class="project-card__footer">
+              <button class="btn btn--sm btn--primary" type="button" data-goto-lab="security">Try RBAC Demo</button>
+              <button class="btn btn--sm btn--ghost" type="button" data-open-modal="dms">Architecture</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section (With Interactive Proof Pills!) -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// work_experience</span>
+          <h2 class="section-title">Experience You Can Actually Test</h2>
+          <p class="section-desc">Click any <strong>Try it live &nearr;</strong> badge next to a work highlight to run its interactive simulation.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-item__marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-card__top">
+                <div>
+                  <h3 class="timeline-card__role">Associate Software Engineer</h3>
+                  <p class="timeline-card__company">Zunoulabs Private Limited &middot; Chennai, TN</p>
+                </div>
+                <span class="date-badge">03/2026 &ndash; 08/2026</span>
+              </div>
+              <ul class="bullet-list">
+                <li>
+                  Built scalable REST APIs and microservices using <strong>Java 17</strong> &amp; <strong>Spring Boot</strong>.
+                  <a href="#playground" class="proof-pill">Try API Console &rarr;</a>
+                </li>
+                <li>
+                  Optimized SQL queries &amp; <strong>DTO projections</strong> in JPA/Hibernate to reduce API latency.
+                  <button type="button" class="proof-pill" data-goto-lab="jpa">Try DTO Lab &nearr;</button>
+                </li>
+                <li>
+                  Implemented <strong>Spring Security</strong>, JWT auth, <code>@ControllerAdvice</code> validation &amp; <strong>SLF4J</strong> logging.
+                  <button type="button" class="proof-pill" data-goto-lab="tx">Try @ControllerAdvice &nearr;</button>
+                  <button type="button" class="proof-pill" id="expOpenLogsBtn">Open SLF4J Logs &nearr;</button>
+                </li>
+              </ul>
+              <div class="chip-list chip-list--compact">
+                <span class="mini-tag">Java 17</span>
+                <span class="mini-tag">Spring Boot</span>
+                <span class="mini-tag">Microservices</span>
+                <span class="mini-tag">JWT</span>
+                <span class="mini-tag">Hibernate</span>
+                <span class="mini-tag">SLF4J</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-item__marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-card__top">
+                <div>
+                  <h3 class="timeline-card__role">Associate Software Engineer</h3>
+                  <p class="timeline-card__company">Bautomate &middot; Madurai, TN</p>
+                </div>
+                <span class="date-badge">09/2024 &ndash; 07/2025</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Developed backend APIs for an enterprise <strong>Document Management System</strong> in Spring Boot.</li>
+                <li>
+                  Secured endpoints using <strong>JWT &amp; Role-Based Access Control (RBAC)</strong>.
+                  <button type="button" class="proof-pill" data-goto-lab="security">Try JWT / RBAC &nearr;</button>
+                </li>
+                <li>Designed <strong>PostgreSQL</strong> schemas; resolved production bugs &amp; added <strong>JUnit / Mockito</strong> unit tests.</li>
+              </ul>
+              <div class="chip-list chip-list--compact">
+                <span class="mini-tag">Spring Boot</span>
+                <span class="mini-tag">RBAC</span>
+                <span class="mini-tag">PostgreSQL</span>
+                <span class="mini-tag">JUnit</span>
+                <span class="mini-tag">Mockito</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-item__marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-card__top">
+                <div>
+                  <h3 class="timeline-card__role">Java Developer Intern</h3>
+                  <p class="timeline-card__company">RealSports.AI &middot; Chennai, TN</p>
+                </div>
+                <span class="date-badge">09/2023 &ndash; 04/2024</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Supported backend modules &amp; bug fixes using <strong>Core Java</strong>, <strong>Spring Boot</strong> &amp; <strong>Hibernate</strong>.</li>
+                <li>Handled user data validation, DB scripts, <strong>JUnit</strong> tests, <strong>Postman</strong> verification &amp; Git workflows.</li>
+              </ul>
+              <div class="chip-list chip-list--compact">
+                <span class="mini-tag">Core Java</span>
+                <span class="mini-tag">Spring Boot</span>
+                <span class="mini-tag">Hibernate</span>
+                <span class="mini-tag">Postman</span>
+                <span class="mini-tag">Git</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Education & Certification -->
+        <div class="edu-grid reveal">
+          <div class="edu-card">
+            <span class="edu-card__badge">Education &middot; 2021</span>
+            <h3>B.E. in Computer Science &amp; Engineering</h3>
+            <p>CCET, Anna University</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-card__badge edu-card__badge--amber">Certification &middot; 2023</span>
+            <h3>Core Java &amp; Web Technologies</h3>
+            <p>QSpiders Institute, Chennai</p>
           </div>
         </div>
       </div>
@@ -315,290 +861,13 @@
       </div>
     </section>
 
-    <!-- Experience Section -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">// work_experience</span>
-          <h2 class="section-title">Engineering Journey</h2>
-          <p class="section-desc">Building APIs, securing enterprise workflows, and optimizing relational databases.</p>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <div class="timeline-item__marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-card__top">
-                <div>
-                  <h3 class="timeline-card__role">Associate Software Engineer</h3>
-                  <p class="timeline-card__company">Zunoulabs Private Limited &middot; Chennai, TN</p>
-                </div>
-                <span class="date-badge">03/2026 &ndash; 08/2026</span>
-              </div>
-              <ul class="bullet-list">
-                <li>Built scalable REST APIs and microservices using <strong>Java 17</strong> &amp; <strong>Spring Boot</strong>.</li>
-                <li>Optimized SQL queries &amp; <strong>DTO projections</strong> in JPA/Hibernate to reduce API latency.</li>
-                <li>Implemented <strong>Spring Security</strong>, JWT auth, <code>@ControllerAdvice</code> validation &amp; <strong>SLF4J</strong> logging.</li>
-              </ul>
-              <div class="chip-list chip-list--compact">
-                <span class="mini-tag">Java 17</span>
-                <span class="mini-tag">Spring Boot</span>
-                <span class="mini-tag">Microservices</span>
-                <span class="mini-tag">JWT</span>
-                <span class="mini-tag">Hibernate</span>
-                <span class="mini-tag">SLF4J</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-item reveal">
-            <div class="timeline-item__marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-card__top">
-                <div>
-                  <h3 class="timeline-card__role">Associate Software Engineer</h3>
-                  <p class="timeline-card__company">Bautomate &middot; Madurai, TN</p>
-                </div>
-                <span class="date-badge">09/2024 &ndash; 07/2025</span>
-              </div>
-              <ul class="bullet-list">
-                <li>Developed backend APIs for an enterprise <strong>Document Management System</strong> in Spring Boot.</li>
-                <li>Secured endpoints using <strong>JWT &amp; Role-Based Access Control (RBAC)</strong>.</li>
-                <li>Designed <strong>PostgreSQL</strong> schemas; resolved production bugs &amp; added <strong>JUnit / Mockito</strong> unit tests.</li>
-              </ul>
-              <div class="chip-list chip-list--compact">
-                <span class="mini-tag">Spring Boot</span>
-                <span class="mini-tag">RBAC</span>
-                <span class="mini-tag">PostgreSQL</span>
-                <span class="mini-tag">JUnit</span>
-                <span class="mini-tag">Mockito</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-item reveal">
-            <div class="timeline-item__marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-card__top">
-                <div>
-                  <h3 class="timeline-card__role">Java Developer Intern</h3>
-                  <p class="timeline-card__company">RealSports.AI &middot; Chennai, TN</p>
-                </div>
-                <span class="date-badge">09/2023 &ndash; 04/2024</span>
-              </div>
-              <ul class="bullet-list">
-                <li>Supported backend modules &amp; bug fixes using <strong>Core Java</strong>, <strong>Spring Boot</strong> &amp; <strong>Hibernate</strong>.</li>
-                <li>Handled user data validation, DB scripts, <strong>JUnit</strong> tests, <strong>Postman</strong> verification &amp; Git workflows.</li>
-              </ul>
-              <div class="chip-list chip-list--compact">
-                <span class="mini-tag">Core Java</span>
-                <span class="mini-tag">Spring Boot</span>
-                <span class="mini-tag">Hibernate</span>
-                <span class="mini-tag">Postman</span>
-                <span class="mini-tag">Git</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Education & Certification -->
-        <div class="edu-grid reveal">
-          <div class="edu-card">
-            <span class="edu-card__badge">Education &middot; 2021</span>
-            <h3>B.E. in Computer Science &amp; Engineering</h3>
-            <p>CCET, Anna University</p>
-          </div>
-          <div class="edu-card">
-            <span class="edu-card__badge edu-card__badge--amber">Certification &middot; 2023</span>
-            <h3>Core Java &amp; Web Technologies</h3>
-            <p>QSpiders Institute, Chennai</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects & Architecture Section -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header section-header--row reveal">
-          <div>
-            <span class="section-tag">// projects_&_architecture</span>
-            <h2 class="section-title">Featured Backend Systems</h2>
-            <p class="section-desc">Explore data flows, endpoints, and engineering decisions behind my key projects.</p>
-          </div>
-
-          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ai">AI &amp; Concurrency</button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="commerce">Transactions &amp; JPA</button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="enterprise">Work Highlight</button>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: MailSenseAI -->
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-card__top">
-              <span class="project-type">Key Project &middot; AI + Concurrency</span>
-              <span class="http-badge http-badge--post">POST</span>
-            </div>
-
-            <h3 class="project-card__title">MailSenseAI &mdash; Email Classifier</h3>
-            <p class="project-card__desc">
-              Intelligent email classification service that auto-categorizes incoming messages into
-              <strong>Support, Billing, Sales, and Spam</strong> using LLM APIs combined with
-              lightweight Java Virtual Threads for concurrent processing.
-            </p>
-
-            <!-- Inline Architecture Flow -->
-            <div class="arch-flow" aria-label="MailSenseAI Architecture Flow">
-              <div class="arch-node">
-                <span class="arch-node__label">Email API</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node arch-node--accent">
-                <span class="arch-node__label">Virtual Threads</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node arch-node--amber">
-                <span class="arch-node__label">LLM API</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node">
-                <span class="arch-node__label">Category JSON</span>
-              </div>
-            </div>
-
-            <div class="chip-list chip-list--compact">
-              <span class="mini-tag">Spring Boot</span>
-              <span class="mini-tag">Java 17</span>
-              <span class="mini-tag">Virtual Threads</span>
-              <span class="mini-tag">LLM APIs</span>
-              <span class="mini-tag">REST</span>
-            </div>
-
-            <div class="project-card__footer">
-              <button class="btn btn--sm btn--primary" type="button" data-open-modal="mailsense">
-                Inspect Architecture
-              </button>
-              <a href="https://github.com/mnpraveen05" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--ghost">
-                GitHub &nearr;
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 2: E-Commerce Backend System -->
-          <article class="project-card reveal" data-category="commerce">
-            <div class="project-card__top">
-              <span class="project-type">Key Project &middot; Core Backend</span>
-              <span class="http-badge http-badge--get">REST</span>
-            </div>
-
-            <h3 class="project-card__title">E-Commerce Backend System</h3>
-            <p class="project-card__desc">
-              Production-style commerce backend featuring authentication, product catalog,
-              shopping cart, and order management APIs built with stateless <strong>JWT security</strong>
-              and <strong>transactional JPA/Hibernate</strong> persistence on PostgreSQL.
-            </p>
-
-            <!-- Inline Architecture Flow -->
-            <div class="arch-flow" aria-label="E-Commerce Architecture Flow">
-              <div class="arch-node">
-                <span class="arch-node__label">Client</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node arch-node--accent">
-                <span class="arch-node__label">JWT Filter</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node arch-node--amber">
-                <span class="arch-node__label">Service @Tx</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node">
-                <span class="arch-node__label">PostgreSQL</span>
-              </div>
-            </div>
-
-            <div class="chip-list chip-list--compact">
-              <span class="mini-tag">Spring Boot</span>
-              <span class="mini-tag">Hibernate</span>
-              <span class="mini-tag">JWT</span>
-              <span class="mini-tag">PostgreSQL</span>
-              <span class="mini-tag">@Transactional</span>
-            </div>
-
-            <div class="project-card__footer">
-              <button class="btn btn--sm btn--primary" type="button" data-open-modal="ecommerce">
-                Inspect Architecture
-              </button>
-              <a href="https://github.com/mnpraveen05" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--ghost">
-                GitHub &nearr;
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 3: Work Highlight — Document Management System -->
-          <article class="project-card reveal" data-category="enterprise">
-            <div class="project-card__top">
-              <span class="project-type project-type--amber">Work Highlight &middot; Bautomate</span>
-              <span class="http-badge http-badge--sec">RBAC</span>
-            </div>
-
-            <h3 class="project-card__title">Document Management System API</h3>
-            <p class="project-card__desc">
-              Enterprise backend APIs contributed at <strong>Bautomate</strong> for managing documents
-              and role-restricted workflows &mdash; secured via <strong>JWT &amp; RBAC</strong>, backed
-              by normalized <strong>PostgreSQL schemas</strong>, and verified with JUnit &amp; Mockito.
-            </p>
-
-            <!-- Inline Architecture Flow -->
-            <div class="arch-flow" aria-label="DMS Architecture Flow">
-              <div class="arch-node">
-                <span class="arch-node__label">Web Client</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node arch-node--accent">
-                <span class="arch-node__label">JWT + RBAC</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node arch-node--amber">
-                <span class="arch-node__label">DMS APIs</span>
-              </div>
-              <span class="arch-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-node">
-                <span class="arch-node__label">PostgreSQL</span>
-              </div>
-            </div>
-
-            <div class="chip-list chip-list--compact">
-              <span class="mini-tag">Spring Boot</span>
-              <span class="mini-tag">JWT &amp; RBAC</span>
-              <span class="mini-tag">PostgreSQL</span>
-              <span class="mini-tag">JUnit</span>
-              <span class="mini-tag">Mockito</span>
-            </div>
-
-            <div class="project-card__footer">
-              <button class="btn btn--sm btn--primary" type="button" data-open-modal="dms">
-                Inspect Architecture
-              </button>
-              <a href="#experience" class="btn btn--sm btn--ghost">
-                See Role &darr;
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Interactive API Playground (Swagger / Console Style) -->
     <section class="section" id="playground">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">// interactive_api_console</span>
-          <h2 class="section-title">Explore My Profile via REST API</h2>
-          <p class="section-desc">Simulated Spring Boot OpenAPI console &mdash; pick an endpoint and hit <strong>Execute</strong> to inspect live JSON payloads.</p>
+          <h2 class="section-title">Query My Profile via REST API</h2>
+          <p class="section-desc">Simulated OpenAPI console &mdash; pick an endpoint and hit <strong>Execute</strong>. Logs stream automatically into the SLF4J drawer.</p>
         </div>
 
         <div class="playground reveal">
@@ -751,13 +1020,44 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__copy">&copy; <span id="currentYear">2026</span> Praveen Nagarajan &middot; Crafted with clean HTML, CSS &amp; JS.</p>
+      <p class="footer__copy">&copy; <span id="currentYear">2026</span> Praveen Nagarajan &middot; Interactive Java Backend Portfolio.</p>
       <div class="footer__right">
         <span class="mono-muted">status: <span class="accent-emerald">200 OK</span></span>
         <a href="#top" class="footer__top">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
+
+  <!-- Collapsible Bottom SLF4J Runtime Console Drawer -->
+  <aside class="log-drawer" id="logDrawer" aria-label="Live SLF4J Runtime Logs">
+    <button class="log-drawer__bar" id="logToggleBtn" type="button" aria-expanded="false" aria-controls="logDrawerBody">
+      <span class="log-drawer__title">
+        <span class="tiny-dot" aria-hidden="true"></span>
+        <span>SLF4J Runtime Logs</span>
+        <span class="log-count-pill" id="logBadgeCount">0</span>
+      </span>
+      <span class="log-drawer__preview" id="logLastPreview">Starting PortfolioApplication...</span>
+      <span class="log-drawer__chevron" aria-hidden="true">&#x25B2;</span>
+    </button>
+
+    <div class="log-drawer__panel" id="logDrawerBody">
+      <div class="log-toolbar">
+        <div class="log-filters" role="group" aria-label="Filter log level">
+          <button class="log-filter-btn is-active" type="button" data-log-filter="ALL">ALL</button>
+          <button class="log-filter-btn" type="button" data-log-filter="INFO">INFO</button>
+          <button class="log-filter-btn" type="button" data-log-filter="DEBUG">DEBUG</button>
+          <button class="log-filter-btn" type="button" data-log-filter="WARN">WARN</button>
+          <button class="log-filter-btn" type="button" data-log-filter="ERROR">ERROR</button>
+        </div>
+        <div class="log-toolbar__right">
+          <input type="search" id="logSearchInput" class="log-search" placeholder="Filter by traceId / logger..." aria-label="Filter logs" />
+          <button class="copy-mini" type="button" id="logClearBtn">Clear</button>
+          <button class="copy-mini" type="button" id="logCloseBtn">Close</button>
+        </div>
+      </div>
+      <div class="log-body" id="logBody" role="log" aria-live="polite"></div>
+    </div>
+  </aside>
 
   <!-- Architecture Detail Modal -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
@@ -781,6 +1081,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <script src="lab.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
