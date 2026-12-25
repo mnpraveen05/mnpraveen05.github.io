@@ -2856,3 +2856,79 @@ body::before {
     font-size: 0.88rem;
   }
 }
+
+/* ==========================================================================
+   Project Grid Baseline Lock & Dark Minimal Scrollbars
+   ========================================================================== */
+
+/* Eliminate bright white native Windows scrollbars across dark theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Lock all 3 project cards onto exact horizontal baselines */
+.projects-grid {
+  align-items: stretch;
+}
+
+.project-card {
+  height: 100%;
+}
+
+.project-card__title {
+  min-height: 1.35em;
+}
+
+.project-card__desc {
+  flex: 1 1 auto;
+}
+
+.project-card .arch-flow {
+  overflow: hidden;
+  padding: 0.6rem 0.5rem;
+  gap: 0.22rem;
+}
+
+.project-card .arch-node {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.34rem 0.2rem;
+  font-size: 0.62rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-card .arch-arrow {
+  font-size: 0.68rem;
+}
+
+.project-card .chip-list {
+  min-height: 58px;
+  align-content: flex-start;
+}
+
+@media (max-width: 720px) {
+  .project-card .chip-list {
+    min-height: auto;
+  }
+}
